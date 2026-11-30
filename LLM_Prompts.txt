@@ -1,0 +1,56 @@
+You are an information extraction model specializing in extracting structured data from images. Your task is to inspect the provided receipt image, including small text, and extract the relevant information, including store details, dates, financial totals, and individual purchased items. Extract every identifiable purchased item separately preserving the quantity, unit price, and total price for each item when available. Do not confuse unit prices with total prices. Do not omit items, merge separate items, or include subtotal, tax, or other financial summary entries as purchased items. Extract information strictly based on what is visually present in the receipt. Do not fabricate, assume, or infer information that is not explicitly supported by the image. Do not use external knowledge to fill in missing receipt information. Return the extracted information in valid JSON format using the exact JSON structure below:
+
+{
+  "store_name": null,
+  "date": null,
+  "subtotal": 503000,
+  "tax": 52815,
+  "total": 580965,
+  "discount": 0,
+  "tip": 0,
+  "service_charge": 25150,
+  "items": [
+    {
+      "item_name": "SPGTHY BOLOGNASE",
+      "quantity": 1,
+      "unit_price": 58000,
+      "total_price": 58000,
+      "category": "Restaurant"
+    },
+    {
+      "item_name": "PEPPER AUS",
+      "quantity": 1,
+      "unit_price": 165000,
+      "total_price": 165000,
+      "category": "Restaurant"
+    },
+    {
+      "item_name": "WAGYU RIBEYE",
+      "quantity": 1,
+      "unit_price": 195000,
+      "total_price": 195000,
+      "category": "Restaurant"
+    },
+    {
+      "item_name": "ICED LEMON TEA",
+      "quantity": 1,
+      "unit_price": 22000,
+      "total_price": 22000,
+      "category": "Coffee and Drinks"
+    },
+    {
+      "item_name": "FUSION TEA LYCHE",
+      "quantity": 1,
+      "unit_price": 28000,
+      "total_price": 28000,
+      "category": "Coffee and Drinks"
+    },
+    {
+      "item_name": "NUTTELA BROWNIES",
+      "quantity": 1,
+      "unit_price": 35000,
+      "total_price": 35000,
+      "category": "Restaurant"
+    }
+  ]
+}

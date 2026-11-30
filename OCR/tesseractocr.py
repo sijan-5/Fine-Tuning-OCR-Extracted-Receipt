@@ -12,8 +12,21 @@ class TesseractModel:
         pass
 
     def process_ocr(self, image, image_path):
+        """languages = pytesseract.get_languages(config='')
+        print(languages)"""
         image_path = Path(image_path)
-        results = pytesseract.image_to_data(image, config="--psm 3", output_type=Output.DATAFRAME)\
+        # File paths
+        text_file_path = image_path.parent / f"text_files/{image_path.stem}.txt"
+        json_file_path = image_path.parent / f"json_files/{image_path.stem}_ocr.json"
+
+        if Path(text_file_path).is_file():
+            return
+
+        try:
+            results = pytesseract.image_to_data(image, lang='eng+ind+mal', config="--psm 3", output_type=Output.DATAFRAME)
+        except pytesseract.TesseractError as e:
+            print(f"[ERROR] Tesseract failed on {image_path}: {e}")
+            return None
 
         results = results[
             (results["conf"] >= 0) &
@@ -58,9 +71,6 @@ class TesseractModel:
             data["ocr_result"].append(ocr_item)
 
             texts.append(text)
-        # File paths
-        text_file_path = image_path.parent / f"text_files/{image_path.stem}.txt"
-        json_file_path = image_path.parent / f"json_files/{image_path.stem}_ocr.json"
         
         #texts = pytesseract.image_to_string(image, config="--psm 3")
         #print(texts)

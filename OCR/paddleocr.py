@@ -19,6 +19,14 @@ class OCRModel:
 
     def process_ocr(self, image, image_path):
         image_path = Path(image_path)
+
+        # File paths
+        text_file_path = image_path.parent / f"text_files/{image_path.stem}.txt"
+        json_file_path = image_path.parent / f"json_files/{image_path.stem}_ocr.json"
+
+        if Path(text_file_path).is_file():
+            return
+        
         results = self.ocr.predict(image)
         if results:
             result = results[0]
@@ -30,6 +38,7 @@ class OCRModel:
                 "ocr_engine": "PaddleOCR",
                 "ocr_result": []
             }
+
             for text, score, box in zip(texts, scores, boxes):
                 ocr_item = {
                     "text": text,
@@ -37,12 +46,14 @@ class OCRModel:
                     "bounding_box": box.tolist()
                 }
                 data["ocr_result"].append(ocr_item)
+            
             # File paths
             #text_file_path = image_path.with_suffix(".txt")
             #json_file_path = image_path.parent / f"{image_path.stem}_ocr.json"
             # File paths
-            text_file_path = image_path.parent.parent / f"chatgpt_images/paddle_text_files/{image_path.stem}.txt"
-            json_file_path = image_path.parent.parent / f"chatgpt_images/paddle_json_files/{image_path.stem}_ocr.json"
+            #text_file_path = image_path.parent.parent / f"chatgpt_images/paddle_text_files/{image_path.stem}.txt"
+            #json_file_path = image_path.parent.parent / f"chatgpt_images/paddle_json_files/{image_path.stem}_ocr.json"
+
             # Save OCR text
             text_file_path.write_text(
                 "\n".join(texts),
