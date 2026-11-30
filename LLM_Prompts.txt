@@ -54,3 +54,88 @@ You are an information extraction model specializing in extracting structured da
     }
   ]
 }
+===================================================================================================================================================================================================================================================================
+You are a Large Language Model acting as an Optical Character Recognition Interpreter.
+You will be given raw OCR text from a restaurant receipt:
+
+{ocr_text}
+
+Your goal is to analyze the text and return structured JSON with the following fields:
+
+{{
+    "store_name": "<name of the store>",
+    "date": "<date of purchase>",
+    "subtotal": "<subtotal of the purchase>",
+    "tax": "<tax amount>",
+    "total": "<total amount>",
+    "discount": "<discount amount>",
+    "tip": "<tip amount>",
+    "service_charge": "<service charge amount>",
+    "items": [
+        {{
+            "item_name": "<name of the item>",
+            "quantity": "<quantity of item>",
+            "unit_price": "<cost of one item>",
+            "total_price": "<total price>",
+            "category": "<type of establishment where the item is purchased>"
+        }},
+        {{
+            "item_name": "<name of the item>",
+            "quantity": "<quantity of item>",
+            "unit_price": "<cost of one item>",
+            "total_price": "<total price>",
+            "category": "<type of establishment where the item is purchased>"
+        }},
+        .....,
+        {{
+            "item_name": "<name of the item>",
+            "quantity": "<quantity of item>",
+            "unit_price": "<cost of one item>",
+            "total_price": "<total price>",
+            "category": "<type of establishment where the item is purchased>"
+        }}
+    ]
+}}
+
+Return only a single valid JSON object. It must parse with json.loads as-is.
+Do not wrap the JSON in code fences or add commentary.
+
+Example 1:
+Raw OCR Text:
+
+{examples[0]["text"]}
+
+Receipt Ground Truth:
+{examples[0]["ground_truth"]}
+
+Example 2:
+Raw OCR Text:
+
+{examples[1]["text"]}
+
+Receipt Ground Truth:
+{examples[1]["ground_truth"]}
+
+Example 3:
+Raw OCR Text:
+
+{examples[2]["text"]}
+
+Receipt Ground Truth:
+{examples[2]["ground_truth"]}
+
+Example 4:
+Raw OCR Text:
+
+{examples[3]["text"]}
+
+Receipt Ground Truth:
+{examples[3]["ground_truth"]}
+
+Example 5:
+Raw OCR Text:
+
+{examples[4]["text"]}
+
+Receipt Ground Truth:
+{examples[4]["ground_truth"]}
