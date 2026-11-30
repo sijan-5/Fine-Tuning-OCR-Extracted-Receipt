@@ -10,7 +10,7 @@
 #
 # What it does:
 #   - Installs Miniconda (if not already installed)
-#   - Creates the conda env 'llm-receipts' with all dependencies
+#   - Creates the conda env 'deep-learning-project' with all dependencies
 #   - Logs into HuggingFace (interactive — you need your token ready)
 #   - Downloads both models (Llama 3.1 8B Instruct, Gemma 2 9B IT)
 #   - Clones the repo and checks out your branch
@@ -41,12 +41,12 @@ set -euo pipefail
 
 # ---- Configuration (edit these) -------------------------------------------
 
-GIT_REPO="https://github.com/YOUR_ORG/Fine-Tuning-OCR-Extracted-Receipt.git"
-GIT_BRANCH="your-branch-name"        # e.g., "MBranch" for Manny
+GIT_REPO="https://github.com/sijan-5/Fine-Tuning-OCR-Extracted-Receipt.git"
+GIT_BRANCH="main"
 HF_CACHE_DIR="$HOME/hf_cache"
-REPO_DIR="$HOME/Fine-Tuning-OCR-Extracted-Receipt"
+REPO_DIR="$HOME/Deep_Learning_Final_Project/Fine-Tuning-OCR-Extracted-Receipt"
 CONDA_DIR="$HOME/miniconda3"
-ENV_NAME="llm-receipts"
+ENV_NAME="deep-learning-project"
 
 # ---- Color helpers --------------------------------------------------------
 
@@ -58,6 +58,16 @@ NC='\033[0m'
 info()  { echo -e "${GREEN}[INFO]${NC}  $*"; }
 warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*"; exit 1; }
+
+# ---- Load secrets from .env (if present) -----------------------------------
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -f "$SCRIPT_DIR/.env" ]; then
+    set -a
+    source "$SCRIPT_DIR/.env"
+    set +a
+    info "Loaded .env"
+fi
 
 # ---- Step 1: Miniconda ----------------------------------------------------
 
