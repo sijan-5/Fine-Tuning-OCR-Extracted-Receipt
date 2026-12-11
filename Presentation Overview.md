@@ -1,9 +1,3 @@
-Because the presentation constraints at the top of your prompt were left with their default placeholders, I have designed this deck for the standard **12-minute Milestone / Progress Presentation (13 Slides)** suitable for **Google Slides, PowerPoint, or LaTeX Beamer**. 
-
-To save your team time, I have provided **both** the high-level **Slide Outline & Team Speaking Division** and the **Complete Slide-by-Slide Content, Visual Blueprints, and Word-for-Word Speaker Notes** below.
-
----
-
 # Part 1: Presentation Blueprint & 3-Way Team Division
 
 To keep the presentation engaging and evenly distributed, the 13 slides are divided into three logical acts (~4 minutes per speaker):
@@ -363,6 +357,3 @@ In Deep Learning course presentations, professors and peers typically ask 2–3 
 
 3. **"Looking at your baseline table, Qwen 3.5 4B (100% JSON validity, 72% total accuracy) strongly outperformed the others. Are you going to fine-tune all four models or focus on Qwen?"**
    * **Answer (Joshua):** *"Qwen 3.5 4B is our primary candidate because its strong zero-shot instruction-following means QLoRA can focus on learning spatial receipt layout and item extraction rather than basic JSON syntax. However, fine-tuning at least one weaker model (like Llama 3.2 3B or Phi-4 Mini) alongside Qwen will let us test whether QLoRA closes the gap between architectures."*
-
----
-*If your presentation has a different time limit (e.g., 5 minutes or 20 minutes) or if you would like me to generate the **LaTeX Beamer code** or **Python/Matplotlib code** to plot the baseline bar charts on Slide 9, just let me know!*
